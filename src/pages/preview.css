@@ -1,0 +1,84 @@
+button.agendaPreview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  gap: 0;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: var(--panel);
+  text-align: left;
+}
+button.agendaPreview:hover,
+button.agendaPreview:focus-visible {
+  border-color: var(--accent);
+}
+.apTitle,
+.apPlace,
+.apLink {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.apTitle {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  gap: 4px 12px;
+  font-size: 1.05rem;
+}
+.apTitle span,
+.apEmpty,
+.apPlace small,
+.apLink small {
+  color: var(--dim);
+  font-size: 0.81rem;
+  font-weight: 550;
+}
+.apPlace {
+  border-top: 1px solid var(--line);
+  padding: 9px 0;
+}
+.apPlace img,
+.apIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  object-fit: cover;
+  flex: none;
+}
+.apIcon {
+  display: grid;
+  place-items: center;
+  background: var(--tint);
+  color: var(--accent);
+}
+.apPlace strong {
+  display: block;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.apPlace time {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+.apLink {
+  color: var(--accent);
+  font-size: 0.86rem;
+  gap: 4px;
+  padding-top: 10px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+.apLink small {
+  margin-right: auto;
+}
+@media (max-width: 600px) {
+  button.agendaPreview {
+    padding: 14px;
+  }
+  .apTitle span {
+    font-size: 0.77rem;
+  }
+}

@@ -1,0 +1,76 @@
+import { googleProfile } from "../services/profile";
+import { startGoogle, finishGoogle, intent } from "./google";
+import { schema, type Data } from "../types/model";
+import { empty } from "../data/start";
+const url = import.meta.env.VITE_SUPABASE_URL,
+  key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+export const configured = !!(url && key);
+export const local = {
+  read: (k: string) =>
+    schema.parse(JSON.parse(localStorage.getItem(k) || JSON.stringify(empty))),
+  write: (k: string, d: Data) =>
+    localStorage.setItem(k, JSON.stringify(schema.parse(d))),
+};
+export async function connect() {
+  const { createClient } = await import("@supabase/supabase-js");
+  const db = createClient(url, key, {
+    auth: { flowType: "pkce", detectSessionInUrl: !!intent() },
+  });
+  const {
+    data: { session },
+    error,
+  } = await db.auth.getSession();
+  if (error) throw error;
+  let current = session?.user;
+  if (intent() === current?.id && current) {
+    const refreshed = await db.auth.refreshSession();
+    if (!refreshed.error && refreshed.data.user) current = refreshed.data.user;
+  }
+  const notice = finishGoogle(current ?? null);
+  const user = current ?? (await db.auth.signInAnonymously()).data.user;
+  if (!user) throw Error();
+  const { data, error: err } = await db
+    .from("budgets")
+    .select("body,revision")
+    .eq("owner", user.id)
+    .maybeSingle();
+  if (err) throw err;
+  const anonymous = !!user.is_anonymous;
+  const cacheKey = "tripbudget.v1." + user.id;
+  const {
+    data: { subscription },
+  } = db.auth.onAuthStateChange((event, next) => {
+    if (event === "SIGNED_OUT" || (next && next.user.id !== user.id)) {
+      if (!anonymous && !localStorage.getItem(cacheKey + ".pending"))
+        localStorage.removeItem(cacheKey);
+      location.reload();
+    }
+  });
+  let rev = data?.revision ?? 0;
+  return {
+    id: user.id,
+    anonymous,
+    notice,
+    email: user.email,
+    profile: googleProfile(user),
+    label: anonymous ? "Supabase • sessão anônima" : "Supabase • Google",
+    dispose: () => subscription.unsubscribe(),
+    async changeAccount(hasTrips: boolean) {
+      if (localStorage.getItem(cacheKey + ".pending"))
+        throw Error("Aguarde o envio dos dados antes de mudar de conta.");
+      if (anonymous) return startGoogle(db.auth, user.id, hasTrips);
+      const { error } = await db.auth.signOut({ scope: "local" });
+      if (error) throw Error("Não foi possível sair. Confira sua conexão.");
+    },
+    initial: schema.parse(data?.body ?? empty),
+    async save(body: Data) {
+      const r = await db.rpc("save_budget", {
+        payload: body,
+        expected: rev,
+        account: user.id,
+      });
+      if (r.error) throw r.error;
+      rev = r.data;
+    },
+  };
+}
