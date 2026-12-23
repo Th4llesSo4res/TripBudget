@@ -1,3 +1,8 @@
+import {
+  citiesFor,
+  carregarMunicipios,
+  type ApiMunicipios,
+} from "../services/cities";
 import { fuelKm } from "../services/math";
 import { tourKm } from "../services/agenda";
 import { useEffect, useRef, useState } from "react";
@@ -36,6 +41,13 @@ export function Routes({
   update: (a: Trip) => void;
   manual: () => void;
 }) {
+  const [api, load] = useState<ApiMunicipios>();
+  const [active, focusCity] = useState(-1);
+  useEffect(() => {
+    carregarMunicipios()
+      .then(load)
+      .catch(() => {});
+  }, []);
   const original = t.route;
   const [editing, edit] = useState(!original);
   const [round, toggle] = useState(
@@ -107,10 +119,12 @@ export function Routes({
     request.current?.abort();
     const c = new AbortController();
     request.current = c;
+    focusCity(-1);
     loading(true);
     warn("");
     list(undefined);
     mark(-1);
+    let routing = false;
     try {
       const items = current.slice();
       for (const [i, s] of items.entries()) {
@@ -121,8 +135,12 @@ export function Routes({
               label(i).toLowerCase() +
               " ou marque o ponto no mapa.",
           );
-        const found = await lookup(s.name, c.signal);
-        c.signal.throwIfAborted();
+        const cities = citiesFor(s.name, api);
+        const found =
+          index === undefined && cities.length
+            ? cities
+            : await lookup(s.name, c.signal);
+        if (c.signal.aborted) return;
         if (!found.length)
           throw Error(
             "Lugar não encontrado. Acrescente a cidade e o estado ou marque no mapa.",
@@ -136,8 +154,9 @@ export function Routes({
       }
       const points = items.map((x) => ({ name: x.name, pos: x.pos! }));
       if (round) points.push(points[0]);
+      routing = true;
       const result = await drive(points, dest, c.signal);
-      c.signal.throwIfAborted();
+      if (c.signal.aborted) return;
       draw(result);
       zoom(undefined);
       stage(1);
@@ -151,7 +170,9 @@ export function Routes({
           e instanceof Error &&
             /^(Sem trajeto|Preencha|Lugar|Serviço)/.test(e.message)
             ? e.message
-            : "Não foi possível consultar o mapa. Confira a conexão ou use a distância manual.",
+            : routing
+              ? "Falha ao calcular o trajeto. Confira a conexão e tente novamente ou informe a distância manual."
+              : "Falha na busca do endereço. Selecione uma cidade na lista ou marque o ponto no mapa.",
         );
     } finally {
       if (!c.signal.aborted) loading(false);
@@ -208,7 +229,13 @@ export function Routes({
                 maxLength={150}
                 placeholder="Cidade, endereço ou local"
                 value={s.name}
-                onChange={(e) => replace(i, { name: e.target.value })}
+                autoComplete="off"
+                onFocus={() => focusCity(i)}
+                onBlur={() => focusCity(-1)}
+                onChange={(e) => {
+                  focusCity(i);
+                  replace(i, { name: e.target.value });
+                }}
                 onKeyDown={(e) => {
                   if (e.key === "Enter") run(i);
                 }}
@@ -240,6 +267,24 @@ export function Routes({
                 </button>
               )}
             </div>
+            {active === i && !s.pos && !choices && !busy && (
+              <div className="places cityStops">
+                {citiesFor(s.name, api).map((p) => (
+                  <button
+                    key={p.name}
+                    onPointerDown={(e) => e.preventDefault()}
+                    onClick={() => {
+                      focusCity(-1);
+                      select(i, p);
+                      if (stops.every((s, j) => j === i || !!s.pos))
+                        void resume(i, p);
+                    }}
+                  >
+                    {p.name}
+                  </button>
+                ))}
+              </div>
+            )}
             {choices?.i === i && (
               <div className="places">
                 <small>Confirme o local</small>

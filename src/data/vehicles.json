@@ -6,13 +6,14 @@
     "year": null,
     "version": "MPI",
     "engine": "1.0 12V M-5",
-    "tank": null,
+    "tank": 55,
     "ec": 9.4,
     "er": 10.7,
     "gc": 13.7,
     "gr": 15.2,
     "source": "https://www.gov.br/inmetro/pt-br/assuntos/regulamentacao/avaliacao-da-conformidade/programa-brasileiro-de-etiquetagem/tabelas-de-eficiencia-energetica/veiculos-automotivos-pbe-veicular/pbe-veicular-2023.pdf/%40%40download/file",
-    "checked": "2026-12-21"
+    "checked": "2026-12-21",
+    "tankSource": "https://www.revistaauto.com.br/ficha-tecnica-volkswagen-gol-1-0-2023/"
   },
   {
     "id": "c8985656-c303-4a68-9849-347c18923e5d",
@@ -36,13 +37,14 @@
     "year": null,
     "version": "Comfortline TSI",
     "engine": "1.0 12V A-6",
-    "tank": null,
+    "tank": 52,
     "ec": 8.7,
     "er": 10.5,
     "gc": 12.5,
     "gr": 15.3,
     "source": "https://www.gov.br/inmetro/pt-br/assuntos/regulamentacao/avaliacao-da-conformidade/programa-brasileiro-de-etiquetagem/tabelas-de-eficiencia-energetica/veiculos-automotivos-pbe-veicular/pbe-veicular-2023.pdf/%40%40download/file",
-    "checked": "2026-12-21"
+    "checked": "2026-12-21",
+    "tankSource": "https://www.cajati.sp.gov.br/public/admin/globalarq/licitacao/arquivo/869ca86e82d6274b748c69d59da62560.pdf#page=74"
   },
   {
     "id": "64b36d5c-482c-488f-9be9-3be69c6416ad",
@@ -111,13 +113,14 @@
     "year": null,
     "version": "Drive 1.0 (CY23)",
     "engine": "1.0 6V M-5",
-    "tank": null,
+    "tank": 48,
     "ec": 9.3,
     "er": 10.3,
     "gc": 13.4,
     "gr": 14.6,
     "source": "https://www.gov.br/inmetro/pt-br/assuntos/regulamentacao/avaliacao-da-conformidade/programa-brasileiro-de-etiquetagem/tabelas-de-eficiencia-energetica/veiculos-automotivos-pbe-veicular/pbe-veicular-2023.pdf/%40%40download/file",
-    "checked": "2026-12-21"
+    "checked": "2026-12-21",
+    "tankSource": "https://www.olhonocarro.com.br/catalogo/ficha-tecnica/fiat-argo-2023-drive-1-0-6v-flex/"
   },
   {
     "id": "6a7e621e-50a8-4425-8611-49f87199a121",
@@ -126,13 +129,14 @@
     "year": null,
     "version": "Drive",
     "engine": "1.0 6V",
-    "tank": null,
+    "tank": 47,
     "ec": 9.6,
     "er": 11.3,
     "gc": 13.7,
     "gr": 16.1,
     "source": "https://www.gov.br/inmetro/pt-br/assuntos/regulamentacao/avaliacao-da-conformidade/programa-brasileiro-de-etiquetagem/tabelas-de-eficiencia-energetica/veiculos-automotivos-pbe-veicular/veiculos-leves-2019",
-    "checked": "2026-12-21"
+    "checked": "2026-12-21",
+    "tankSource": "https://www.revistaauto.com.br/ficha-tecnica-fiat-mobi-drive-1-0-2019/"
   },
   {
     "id": "e447d20b-89ef-427c-ac9e-99dc911f11f5",
@@ -141,13 +145,14 @@
     "year": 2023,
     "version": "1.0",
     "engine": "1.0 6V M-5",
-    "tank": null,
+    "tank": 48,
     "ec": 9.9,
     "er": 11.3,
     "gc": 13.8,
     "gr": 16,
     "source": "https://www.gov.br/inmetro/pt-br/assuntos/regulamentacao/avaliacao-da-conformidade/programa-brasileiro-de-etiquetagem/tabelas-de-eficiencia-energetica/veiculos-automotivos-pbe-veicular/pbe-veicular-2023.pdf/%40%40download/file",
-    "checked": "2026-12-21"
+    "checked": "2026-12-21",
+    "tankSource": "https://www.shopcar.com.br/fichatecnica.php?id=4244"
   },
   {
     "id": "5e592f46-fdee-4382-8ae3-21111ec7ced5",
@@ -171,13 +176,14 @@
     "year": null,
     "version": "Unique / Comfort Plus / Style",
     "engine": "1.0 12V",
-    "tank": null,
+    "tank": 50,
     "ec": 8.5,
     "er": 9.9,
     "gc": 12.5,
     "gr": 14.1,
     "source": "https://www.gov.br/inmetro/pt-br/assuntos/regulamentacao/avaliacao-da-conformidade/programa-brasileiro-de-etiquetagem/tabelas-de-eficiencia-energetica/veiculos-automotivos-pbe-veicular/veiculos-leves-2019",
-    "checked": "2026-12-21"
+    "checked": "2026-12-21",
+    "tankSource": "https://www.autoo.com.br/hyundai/hb20/2019/unique-10-12v-flex-manual-4p/"
   },
   {
     "id": "7a461169-518f-4f77-84d2-0eb1502ccd70",
@@ -186,13 +192,14 @@
     "year": null,
     "version": "Comfort",
     "engine": "1.0 12V M-5",
-    "tank": null,
+    "tank": 50,
     "ec": 9.4,
     "er": 10.4,
     "gc": 13.2,
     "gr": 14.8,
     "source": "https://www.gov.br/inmetro/pt-br/assuntos/regulamentacao/avaliacao-da-conformidade/programa-brasileiro-de-etiquetagem/tabelas-de-eficiencia-energetica/veiculos-automotivos-pbe-veicular/pbe-veicular-2023.pdf/%40%40download/file",
-    "checked": "2026-12-21"
+    "checked": "2026-12-21",
+    "tankSource": "https://www.shopcar.com.br/fichatecnica.php?id=4233"
   },
   {
     "id": "63723061-b3a0-4a35-99f2-c28af4b6516f",
@@ -201,13 +208,14 @@
     "year": 2019,
     "version": "ACT AT",
     "engine": "1.4 8V",
-    "tank": null,
+    "tank": 54,
     "ec": 7.6,
     "er": 8.7,
     "gc": 11.1,
     "gr": 12.7,
     "source": "https://www.gov.br/inmetro/pt-br/assuntos/regulamentacao/avaliacao-da-conformidade/programa-brasileiro-de-etiquetagem/tabelas-de-eficiencia-energetica/veiculos-automotivos-pbe-veicular/veiculos-leves-2019",
-    "checked": "2026-12-21"
+    "checked": "2026-12-21",
+    "tankSource": "https://dealers.rewebmkt.com/files/20190506061109fyd5c-onix.pdf#page=6"
   },
   {
     "id": "e8090fe7-ef7f-47d4-8210-bbe533af1f5a",
@@ -381,13 +389,14 @@
     "year": null,
     "version": "Hatch Touring",
     "engine": "1.5 16V CVT",
-    "tank": null,
+    "tank": 39.5,
     "ec": 9.1,
     "er": 10.5,
     "gc": 13.3,
     "gr": 14.8,
     "source": "https://www.gov.br/inmetro/pt-br/assuntos/regulamentacao/avaliacao-da-conformidade/programa-brasileiro-de-etiquetagem/tabelas-de-eficiencia-energetica/veiculos-automotivos-pbe-veicular/pbe-veicular-2023.pdf/%40%40download/file",
-    "checked": "2026-12-21"
+    "checked": "2026-12-21",
+    "tankSource": "https://revistacarro.com.br/avaliacao-city-hatch-e-versatil-como-o-fit-mas-peca-em-autonomia/"
   },
   {
     "id": "381ca60b-5a0d-4d93-90d8-76c4bff4d3ff",
@@ -396,13 +405,14 @@
     "year": 2023,
     "version": "Drive AT",
     "engine": "1.3 8V CVT-7",
-    "tank": null,
+    "tank": 47,
     "ec": 8.9,
     "er": 10.6,
     "gc": 12.8,
     "gr": 14.6,
     "source": "https://www.gov.br/inmetro/pt-br/assuntos/regulamentacao/avaliacao-da-conformidade/programa-brasileiro-de-etiquetagem/tabelas-de-eficiencia-energetica/veiculos-automotivos-pbe-veicular/pbe-veicular-2023.pdf/%40%40download/file",
-    "checked": "2026-12-21"
+    "checked": "2026-12-21",
+    "tankSource": "https://quatrorodas.abril.com.br/testes/fiat-argo-ou-toyota-yaris-comparamos-os-automaticos-com-precos-reduzidos/"
   },
   {
     "id": "9f8bc5b3-5a3c-4ed0-b9b3-a19b539a91b4",
@@ -411,12 +421,13 @@
     "year": null,
     "version": "Trekking (CY23)",
     "engine": "1.3 8V M-5",
-    "tank": null,
+    "tank": 48,
     "ec": 9.1,
     "er": 10,
     "gc": 12.6,
     "gr": 14.1,
     "source": "https://www.gov.br/inmetro/pt-br/assuntos/regulamentacao/avaliacao-da-conformidade/programa-brasileiro-de-etiquetagem/tabelas-de-eficiencia-energetica/veiculos-automotivos-pbe-veicular/pbe-veicular-2023.pdf/%40%40download/file",
-    "checked": "2026-12-21"
+    "checked": "2026-12-21",
+    "tankSource": "https://www.shopcar.com.br/fichatecnica.php?id=4280"
   }
 ]

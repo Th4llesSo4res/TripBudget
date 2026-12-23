@@ -9,10 +9,14 @@ async function query(url: string, signal: AbortSignal) {
     release = resolve;
   });
   await ahead;
+  const controller = new AbortController();
+  const abort = () => controller.abort();
+  const timeout = setTimeout(abort, 16000);
+  signal.addEventListener("abort", abort);
   try {
-    signal.throwIfAborted();
+    if (signal.aborted) throw new DOMException("Cancelado", "AbortError");
     const res = await fetch(url, {
-      signal: AbortSignal.any([signal, AbortSignal.timeout(16000)]),
+      signal: controller.signal,
       referrerPolicy: "strict-origin-when-cross-origin",
     });
     if (!res.ok)
@@ -24,6 +28,8 @@ async function query(url: string, signal: AbortSignal) {
     cache.set(url, data);
     return data;
   } finally {
+    clearTimeout(timeout);
+    signal.removeEventListener("abort", abort);
     setTimeout(release, 1100);
   }
 }

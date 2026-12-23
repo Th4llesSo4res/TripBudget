@@ -1,3 +1,5 @@
+import { TripRoute, useTripRoute, type Mode } from "./TripRoute";
+import { applyRoute } from "../services/routes";
 import { fuelKm } from "../services/math";
 import { tourKm } from "../services/agenda";
 import { useState, type ReactNode, useEffect, useRef } from "react";
@@ -175,7 +177,7 @@ export function Car({ f, set }: { f: Fuel; set: (x: Fuel) => void }) {
                     .filter(Boolean)
                     .join(" ")
                 : "",
-              tank: 0,
+              tank: c?.tank ?? 0,
               ec: c?.ec ?? 0,
               er: c?.er ?? 0,
               gc: c?.gc ?? 0,
@@ -216,16 +218,52 @@ export function Car({ f, set }: { f: Fuel; set: (x: Fuel) => void }) {
       ) : (
         <p>Complete os dados desconhecidos conforme seu veículo.</p>
       )}
+      {car?.tankSource && (
+        <small>
+          Tanque sugerido ·{" "}
+          <a href={car.tankSource} target="_blank" rel="noreferrer">
+            {fmt(car.tank!)} L
+          </a>
+          . Confira no manual do seu ano e versão.
+        </small>
+      )}
       {fields(f, set)("car", "Veículo, ano, versão e motor", "note")}
     </details>
   );
 }
 type Props = { t: Trip; save: (x: Trip) => void };
-export function TripForm({ t, save }: Props) {
-  const [pending, planMap] = useState(!!t.pendingMap),
-    [manual, detach] = useState(false);
+export function TripForm({ t, save, manual }: Props & { manual?: boolean }) {
+  const state = useTripRoute(
+    t.route,
+    manual
+      ? "manual"
+      : t.pendingMap
+        ? "later"
+        : t.out && !t.route
+          ? "manual"
+          : "auto",
+  );
   const [a, set] = useState(t),
     field = fields(a, set);
+  const auto = state.mode === "auto",
+    pending = state.mode === "later";
+  const route = auto ? state.route : undefined;
+  const ready = !!route || !auto;
+  const draft = route
+    ? applyRoute(a, route)
+    : {
+        ...a,
+        route: undefined,
+        pendingMap: pending,
+        ...(pending
+          ? { out: 0, back: 0, mode: "Ida e volta iguais" as const }
+          : {}),
+      };
+  const fuelField = fields(a.fuel, (fuel) => set({ ...a, fuel }));
+  const estimate = ready ? calculate(draft) : null;
+  function change(start: boolean, value: string) {
+    set((prev) => ({ ...prev, [start ? "from" : "to"]: value }));
+  }
   return (
     <form
       onSubmit={(e) => {
@@ -233,57 +271,60 @@ export function TripForm({ t, save }: Props) {
         if (a.end < a.start) return alert("Retorno anterior à saída.");
         if (a.agenda?.some((v) => v.day < a.start || v.until > a.end))
           return alert("Ajuste primeiro as datas dos lugares em Meu roteiro.");
-        const changed =
-          a.from !== t.from ||
-          a.to !== t.to ||
-          a.out !== t.out ||
-          a.back !== t.back ||
-          a.mode !== t.mode;
+        if (!ready) return;
         if (
           t.route &&
-          (manual || changed || pending) &&
-          !confirm("Remover o traçado salvo e usar as novas informações?")
+          t.route !== route &&
+          !confirm(
+            route
+              ? "Substituir o traçado salvo pela nova rota?"
+              : "Remover o traçado salvo e usar as novas informações?",
+          )
         )
           return;
-        save({
-          ...a,
-          route: manual || changed || pending ? undefined : t.route,
-          pendingMap: pending,
-          ...(pending
-            ? { out: 0, back: 0, mode: "Ida e volta iguais" as const }
-            : {}),
-        });
+        save(draft);
       }}
     >
       {field("name", "Nome da viagem")}
+      <label>
+        Como definir a distância?
+        <select
+          value={state.mode}
+          onChange={(e) => state.select(e.target.value as Mode)}
+        >
+          <option value="auto">Calcular automaticamente</option>
+          <option value="manual">Informar quilômetros</option>
+          <option value="later">Definir no mapa depois de salvar</option>
+        </select>
+      </label>
+      {auto ? (
+        <TripRoute state={state} from={a.from} to={a.to} change={change} />
+      ) : (
+        <div className="grid2">
+          {(["from", "to"] as const).map((k) => (
+            <label key={k}>
+              {k === "from" ? "Origem" : "Destino"}
+              <input
+                required
+                maxLength={150}
+                value={a[k]}
+                onChange={(e) => {
+                  state.pick(k === "from");
+                  change(k === "from", e.target.value);
+                }}
+              />
+            </label>
+          ))}
+        </div>
+      )}
       <div className="grid2">
-        {field("from", "Origem")}
-        {field("to", "Destino")}
         {field("start", "Saída", "date")}
         {field("end", "Retorno", "date")}
         {field("people", "Viajantes", "int")}
         {field("budget", "Orçamento (R$)", "money")}
       </div>
-      <label className="check">
-        <input
-          type="checkbox"
-          checked={pending}
-          onChange={(e) => planMap(e.target.checked)}
-        />
-        Definir distância no mapa após salvar
-      </label>
-      {!pending && (
+      {state.mode === "manual" && (
         <>
-          {t.route && (
-            <label className="check">
-              <input
-                type="checkbox"
-                checked={manual}
-                onChange={(e) => detach(e.target.checked)}
-              />
-              Remover mapa e manter quilômetros
-            </label>
-          )}
           {field("mode", "Distância", "", [
             "Ida e volta iguais",
             "Trechos diferentes",
@@ -303,8 +344,37 @@ export function TripForm({ t, save }: Props) {
         </>
       )}
       <Car f={a.fuel} set={(fuel) => set({ ...a, fuel })} />
+      {auto && field("more", "Adicional (km)", "optional")}
+      {a.fuel.car && (
+        <>
+          <div className="grid2">
+            {fuelField("kind", "Combustível", "", ["Etanol", "Gasolina"])}
+            {fuelField(
+              a.fuel.kind === "Etanol" ? "e" : "g",
+              "Preço (R$/L)",
+              "price",
+            )}
+            {fuelField(
+              a.fuel.kind === "Etanol" ? "er" : "gr",
+              a.fuel.split ? "Estrada (km/L)" : "Média (km/L)",
+              "optional",
+            )}
+            {fuelField("tank", "Tanque (L)", "optional")}
+          </div>
+          {estimate && (
+            <div aria-live="polite" className="fuelPreview">
+              <strong>{br(estimate.cost)} estimados</strong>
+              <small>
+                {fmt(estimate.liters)} L para {fmt(fuelKm(draft))} km no total
+              </small>
+            </div>
+          )}
+        </>
+      )}
       {field("note", "Observações", "note")}
-      <button className="primary">Salvar viagem</button>
+      <button disabled={!ready} className="primary">
+        Salvar viagem
+      </button>
     </form>
   );
 }

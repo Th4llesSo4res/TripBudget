@@ -12,7 +12,7 @@ export const steps = [
   {
     target: 7,
     title: "Trace sua rota",
-    text: "Use a lupa para selecionar a origem e o destino. Inclua paradas, marque se vai voltar à origem e toque em Calcular rota. Confira a distância antes de salvar.",
+    text: "Ao criar a viagem, selecione as duas cidades nas sugestões. Confira distância e tempo. Para incluir paradas, abra Mapa e Rotas depois de salvar.",
   },
   {
     target: 2,

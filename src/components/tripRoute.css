@@ -1,0 +1,68 @@
+.cityBox label {
+  margin: 8px 0 4px;
+}
+.cityInput {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.cityInput input {
+  margin: 0;
+}
+.cityInput button {
+  color: var(--accent);
+  padding: 11px;
+}
+.cityBox [role="listbox"]:not([hidden]) {
+  margin: 4px 0 10px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  max-height: 184px;
+  overflow: auto;
+}
+.cityBox [role="option"] {
+  justify-content: flex-start;
+  width: 100%;
+  text-align: left;
+  min-height: 44px;
+}
+.cityBox [role="option"] svg {
+  color: var(--accent);
+}
+.cityBox [aria-selected="true"] {
+  background: var(--tint);
+}
+.tripRoute small,
+.fuelPreview small {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--dim);
+  margin: 6px 0;
+}
+.routeEstimate,
+.fuelPreview {
+  margin: 10px 0;
+  border-radius: 13px;
+  background: var(--tint);
+  overflow: hidden;
+}
+.routeEstimate > div:first-child,
+.fuelPreview {
+  padding: 12px 14px;
+}
+.routeEstimate strong,
+.fuelPreview strong {
+  color: var(--accent);
+}
+.tripRoute .compact .cartography {
+  height: 175px;
+  min-height: 0;
+}
+.cityStops:empty {
+  display: none;
+}
+.cityStops {
+  max-height: 180px;
+  overflow: auto;
+}

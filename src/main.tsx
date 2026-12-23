@@ -70,7 +70,7 @@ const pages = [
   "Meu roteiro",
 ];
 type Box =
-  | { type: "trip"; trip?: Trip }
+  | { type: "trip"; trip?: Trip; manual?: boolean }
   | { type: "expense" | "plan"; item?: Expense | Plan; link?: Plan }
   | { type: "cat" };
 function App({ exitDemo }: { exitDemo?: () => void }) {
@@ -323,7 +323,11 @@ function App({ exitDemo }: { exitDemo?: () => void }) {
             />
           ))
       ) : (
-        <p>Nenhuma despesa encontrada.</p>
+        <p>
+          {page === 4 && !t.expenses.length
+            ? "Registre cada gasto manualmente em + Nova despesa. O app não acessa seu cartão."
+            : "Nenhuma despesa encontrada."}
+        </p>
       )}
     </section>
   );
@@ -701,7 +705,7 @@ function App({ exitDemo }: { exitDemo?: () => void }) {
                 key={t.id + JSON.stringify(t.route) + t.from + t.to}
                 t={t}
                 update={update}
-                manual={() => open({ type: "trip", trip: t })}
+                manual={() => open({ type: "trip", trip: t, manual: true })}
               />
             )}
             {page === 0 && (
@@ -1013,6 +1017,7 @@ function App({ exitDemo }: { exitDemo?: () => void }) {
         >
           {box.type === "trip" ? (
             <TripForm
+              manual={box.manual}
               t={box.trip || fresh()}
               save={(a) => {
                 if (box.trip) {
