@@ -33,6 +33,10 @@ npm run dev
 
 Abra o endereço indicado pelo Vite. Para usar outro aparelho, configure o [Supabase](docs/guia.md#supabase-opcional-para-uma-instalação-nova) e entre com a mesma conta por e-mail e senha ou pelo [Google](LOGIN-GOOGLE.md). Recarregue antes de alternar aparelhos. Guarde os backups JSON em local privado.
 
+## Tutorial interativo
+
+No primeiro acesso com uma conta, siga as sete etapas para conhecer os menus. **Concluir** ou **Pular tutorial** salva a preferência nos metadados da conta do Supabase. Para repetir, abra **Minha conta → Rever tutorial** no computador ou **Mais → Configurações → Rever tutorial** no celular. A demonstração pública continua opcional.
+
 ## Instalação e uso offline
 
 O TripBudget é uma aplicação web progressiva (PWA). Com a viagem já carregada no aparelho, você pode consultar o roteiro e lançar gastos sem sinal. Ao reconectar com o app aberto, as mudanças pendentes são enviadas ao Supabase. Se houver divergência de revisão, o app interrompe o envio para proteger a versão remota.

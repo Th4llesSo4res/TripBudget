@@ -70,6 +70,14 @@ export async function connect(expectedOwner?: string) {
     anonymous,
     notice,
     email: user.email,
+    tourDone: user.user_metadata?.tripbudget_tour_v1 === true,
+    async markTourDone() {
+      if (cachedSession()?.id !== user.id) return false;
+      const { data, error } = await db.auth.updateUser({
+        data: { tripbudget_tour_v1: true },
+      });
+      return !error && data.user?.id === user.id;
+    },
     profile: googleProfile(user),
     label: anonymous
       ? "Supabase • sessão anônima"

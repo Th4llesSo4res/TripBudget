@@ -1,0 +1,150 @@
+dialog.guide {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  max-width: none;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  overflow: hidden;
+  background: transparent;
+}
+dialog.guide::backdrop {
+  background: transparent;
+  backdrop-filter: none;
+}
+.guideRing {
+  position: absolute;
+  border-radius: 14px;
+  border: 2px solid #45e0b0;
+  box-shadow: 0 0 0 200vmax #020912bb;
+}
+.guideRing[hidden] + .guideCard {
+  box-shadow: 0 0 0 200vmax #020912bb;
+}
+.guideCard {
+  position: absolute;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 24px;
+  width: min(404px, calc(100% - 28px));
+  overflow: auto;
+  box-shadow: 0 16px 60px #0005;
+}
+.guideTop,
+.guideActions,
+.guideProgress,
+.guideTop span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.guideTop {
+  color: var(--accent);
+  font-size: 0.88rem;
+}
+.guideTop span {
+  padding: 9px;
+  background: var(--tint);
+  border-radius: 12px;
+}
+.guideTop small {
+  margin-left: auto;
+  color: var(--dim);
+  white-space: nowrap;
+  font-size: 0.8rem;
+}
+.guideProgress {
+  gap: 5px;
+  margin: 18px 0;
+}
+.guideProgress i {
+  height: 4px;
+  background: var(--line);
+  border-radius: 6px;
+  flex: 1;
+}
+.guideProgress .filled {
+  background: var(--accent);
+}
+.guideCard h2 {
+  font-size: 1.3rem;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+.guideCard p {
+  font-size: 0.97rem;
+  line-height: 1.58;
+  color: var(--dim);
+  margin: 10px 0 20px;
+}
+.guideActions {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.guideActions button {
+  min-height: 44px;
+  padding: 8px;
+}
+.guideActions button:first-child {
+  margin-right: auto;
+  color: var(--dim);
+}
+.guideActions button.primary {
+  padding: 10px 14px;
+  gap: 6px;
+}
+.guideActions button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+@media (max-width: 440px) {
+  .guideCard {
+    padding: 17px;
+  }
+  .guideActions button {
+    font-size: 0.84rem;
+    padding: 6px;
+  }
+  .guideActions button.primary {
+    padding: 9px 11px;
+  }
+  .guideCard p {
+    font-size: 0.92rem;
+  }
+  .guideTop {
+    font-size: 0.82rem;
+  }
+}
+@media (max-width: 365px) {
+  .guideActions button.primary svg {
+    display: none;
+  }
+  .guideActions button {
+    font-size: 0.78rem;
+  }
+}
+@media (max-height: 520px) {
+  .guideCard {
+    padding: 14px;
+    width: min(510px, calc(100% - 28px));
+  }
+  .guideProgress {
+    margin: 9px 0;
+  }
+  .guideTop span {
+    padding: 5px;
+  }
+  .guideCard h2 {
+    font-size: 1.1rem;
+  }
+  .guideCard p {
+    font-size: 0.88rem;
+    line-height: 1.4;
+    margin: 6px 0 8px;
+  }
+}

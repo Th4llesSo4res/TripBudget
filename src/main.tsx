@@ -1,3 +1,7 @@
+import { Tour } from "./components/Tour";
+import { useTour } from "./hooks/useTour";
+import { destination } from "./services/tour";
+import { BookOpen } from "lucide-react";
 import { Entry } from "./components/Entry";
 import { Offline } from "./components/Offline";
 import { Avatar } from "./components/Profile";
@@ -168,6 +172,8 @@ function App({ exitDemo }: { exitDemo?: () => void }) {
     window.addEventListener("pageshow", resume);
     return () => window.removeEventListener("pageshow", resume);
   }, []);
+  const tour = useTour(account, ready && !demo && !box);
+  const showMore = tour.index !== null && destination(tour.index, mobile).more;
   if (!ready)
     return (
       <main>
@@ -346,6 +352,7 @@ function App({ exitDemo }: { exitDemo?: () => void }) {
                 return (
                   <button
                     key={id}
+                    data-tour={id}
                     aria-label={label}
                     aria-current={active ? "page" : undefined}
                     className={
@@ -381,6 +388,7 @@ function App({ exitDemo }: { exitDemo?: () => void }) {
                 return (
                   <button
                     key={i}
+                    data-tour={i}
                     className={page === i ? "selected" : ""}
                     onClick={() => navigate(i)}
                   >
@@ -442,10 +450,10 @@ function App({ exitDemo }: { exitDemo?: () => void }) {
             </button>
           ) : null}
         </div>
-        {(!mobile || page !== 0) && (
+        {(!mobile || page !== 0 || showMore) && (
           <header>
-            <h2>{pages[page]}</h2>
-            {(!mobile || page === 1 || page === 3) && (
+            <h2>{pages[showMore ? 8 : page]}</h2>
+            {!showMore && (!mobile || page === 1 || page === 3) && (
               <div className="actions">
                 {t && !mobile && (
                   <div className="switch">
@@ -532,10 +540,14 @@ function App({ exitDemo }: { exitDemo?: () => void }) {
             )}
           </div>
         )}
-        {page === 8 ? (
+        {page === 8 || showMore ? (
           <section className="moreList">
             {more.map(({ id, label, Icon }) => (
-              <button key={id} onClick={() => navigate(id)}>
+              <button
+                key={id}
+                data-tour={mobile ? id : undefined}
+                onClick={() => navigate(id)}
+              >
                 {id === 9 && account?.profile ? (
                   <Avatar profile={account.profile} />
                 ) : (
@@ -549,6 +561,13 @@ function App({ exitDemo }: { exitDemo?: () => void }) {
         ) : page === 9 ? (
           <>
             {accountPanel}
+            <section>
+              <h2>Como usar o TripBudget</h2>
+              <button className="green" onClick={() => tour.move(0)}>
+                <BookOpen />
+                Rever tutorial
+              </button>
+            </section>
             <Offline />
             <section>
               <div className="row">
@@ -1054,6 +1073,14 @@ function App({ exitDemo }: { exitDemo?: () => void }) {
             </>
           )}
         </Modal>
+      )}
+      {tour.index !== null && (
+        <Tour
+          index={tour.index}
+          mobile={mobile}
+          move={tour.move}
+          finish={tour.finish}
+        />
       )}
       {toast && (
         <div className="toast" role="status">
