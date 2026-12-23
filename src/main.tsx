@@ -1,3 +1,4 @@
+import { Offline } from "./components/Offline";
 import { Avatar } from "./components/Profile";
 import { Preview } from "./pages/Preview";
 import { Agenda } from "./pages/Agenda";
@@ -68,8 +69,20 @@ type Box =
   | { type: "expense" | "plan"; item?: Expense | Plan; link?: Plan }
   | { type: "cat" };
 function App() {
-  const { account, personal, db, status, ready, demo, save, preview, leave } =
-    useTrips();
+  const {
+    account,
+    personal,
+    db,
+    status,
+    ready,
+    demo,
+    save,
+    preview,
+    leave,
+    sync,
+    useRemote,
+  } = useTrips();
+  const [exported, setExported] = useState("");
   const [page, go] = useState(0),
     [box, open] = useState<Box | null>(null),
     [light, theme] = useState(localStorage.theme === "light"),
@@ -154,7 +167,15 @@ function App() {
     window.addEventListener("pageshow", resume);
     return () => window.removeEventListener("pageshow", resume);
   }, []);
-  if (!ready) return <main>{status}</main>;
+  if (!ready)
+    return (
+      <main>
+        {status}
+        {!status.startsWith("Carregando") && (
+          <button onClick={() => location.reload()}>Recarregar</button>
+        )}
+      </main>
+    );
   const hasTrips =
     account && (demo ? personal().trips.length > 0 : db.trips.length > 0);
   const accountButton = account && (
@@ -487,7 +508,25 @@ function App() {
           </div>
         )}
         {status.includes("•") && !status.startsWith("Supabase") && (
-          <p className="warn">{status}</p>
+          <div role="status" className="warn">
+            {status}
+            {status.includes("envio pendente") && (
+              <button className="green" onClick={() => void sync()}>
+                Tentar sincronizar
+              </button>
+            )}
+            {status.startsWith("Conflito") && (
+              <button
+                className="green"
+                onClick={() => {
+                  if (demo) leave();
+                  navigate(6);
+                }}
+              >
+                Abrir backup
+              </button>
+            )}
+          </div>
         )}
         {page === 8 ? (
           <section className="moreList">
@@ -506,6 +545,7 @@ function App() {
         ) : page === 9 ? (
           <>
             {accountPanel}
+            <Offline />
             <section>
               <div className="row">
                 <h2>Tema {light ? "claro" : "escuro"}</h2>
@@ -528,12 +568,12 @@ function App() {
             <div className="actions">
               <button
                 className="primary"
-                onClick={() =>
-                  download(
-                    demo ? "demo.json" : "tripbudget.json",
-                    JSON.stringify(db),
-                  )
-                }
+                onClick={() => {
+                  const snapshot = JSON.stringify(db);
+                  download(demo ? "demo.json" : "tripbudget.json", snapshot);
+                  if (!demo && status.startsWith("Conflito"))
+                    setExported(snapshot);
+                }}
               >
                 Exportar JSON
               </button>
@@ -543,6 +583,26 @@ function App() {
                 </button>
               )}
             </div>
+            {!demo && status.startsWith("Conflito") && (
+              <>
+                <p>
+                  Confira o arquivo exportado antes de carregar a nuvem. Depois,
+                  registre apenas os gastos que ficaram de fora.
+                </p>
+                <button
+                  className="green"
+                  disabled={exported !== JSON.stringify(db)}
+                  onClick={async () => {
+                    if (!(await useRemote(exported)))
+                      alert(
+                        "Confira a conexão e exporte a versão atual antes de tentar novamente.",
+                      );
+                  }}
+                >
+                  Usar versão da nuvem
+                </button>
+              </>
+            )}
             <p>
               O JSON inclui todas as viagens do modo atual. A restauração
               substitui os dados pessoais deste aplicativo, mesmo a partir da

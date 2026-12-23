@@ -1,3 +1,4 @@
+import { cachedOwner } from "../services/sync";
 import { googleProfile } from "../services/profile";
 import { startGoogle, finishGoogle, intent } from "./google";
 import { schema, type Data } from "../types/model";
@@ -11,11 +12,20 @@ export const local = {
   write: (k: string, d: Data) =>
     localStorage.setItem(k, JSON.stringify(schema.parse(d))),
 };
-export async function connect() {
+export function cachedSession() {
+  if (!configured || intent()) return null;
+  const ref = new URL(url).hostname.split(".")[0];
+  return cachedOwner(localStorage.getItem("sb-" + ref + "-auth-token"));
+}
+async function initClient() {
   const { createClient } = await import("@supabase/supabase-js");
-  const db = createClient(url, key, {
+  return createClient(url, key, {
     auth: { flowType: "pkce", detectSessionInUrl: !!intent() },
   });
+}
+let client: ReturnType<typeof initClient> | undefined;
+export async function connect(expectedOwner?: string) {
+  const db = await (client ??= initClient());
   const {
     data: { session },
     error,
@@ -26,6 +36,8 @@ export async function connect() {
     const refreshed = await db.auth.refreshSession();
     if (!refreshed.error && refreshed.data.user) current = refreshed.data.user;
   }
+  if (expectedOwner && current?.id !== expectedOwner)
+    throw Error("Sessão alterada");
   const notice = finishGoogle(current ?? null);
   const user = current ?? (await db.auth.signInAnonymously()).data.user;
   if (!user) throw Error();
@@ -41,12 +53,14 @@ export async function connect() {
     data: { subscription },
   } = db.auth.onAuthStateChange((event, next) => {
     if (event === "SIGNED_OUT" || (next && next.user.id !== user.id)) {
-      if (!anonymous && !localStorage.getItem(cacheKey + ".pending"))
+      if (!localStorage.getItem(cacheKey + ".pending")) {
         localStorage.removeItem(cacheKey);
+        localStorage.removeItem(cacheKey + ".revision");
+      }
       location.reload();
     }
   });
-  let rev = data?.revision ?? 0;
+  const rev = data?.revision ?? 0;
   return {
     id: user.id,
     anonymous,
@@ -63,14 +77,15 @@ export async function connect() {
       if (error) throw Error("Não foi possível sair. Confira sua conexão.");
     },
     initial: schema.parse(data?.body ?? empty),
-    async save(body: Data) {
+    revision: rev,
+    async save(body: Data, expected: number) {
       const r = await db.rpc("save_budget", {
         payload: body,
-        expected: rev,
+        expected,
         account: user.id,
       });
       if (r.error) throw r.error;
-      rev = r.data;
+      return Number(r.data);
     },
   };
 }

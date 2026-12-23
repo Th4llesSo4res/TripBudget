@@ -33,6 +33,14 @@ npm run dev
 
 Abra o endereço indicado pelo Vite. Para usar outro aparelho, configure o [Supabase](docs/guia.md#supabase-opcional-para-uma-instalação-nova) e [vincule a conta do Google](LOGIN-GOOGLE.md) no navegador que contém a viagem. Recarregue antes de alternar aparelhos. Guarde os backups JSON em local privado.
 
+## Instalação e uso offline
+
+O TripBudget é uma aplicação web progressiva (PWA). Com a viagem já carregada no aparelho, você pode consultar o roteiro e lançar gastos sem sinal. Ao reconectar com o app aberto, as mudanças pendentes são enviadas ao Supabase. Se houver divergência de revisão, o app interrompe o envio para proteger a versão remota.
+
+[Como instalar, testar em modo avião e tratar conflitos](docs/guia.md#usar-o-tripbudget-sem-sinal)
+
+Para testar o modo offline localmente, execute `npm run build` e depois `npx vite preview` em localhost. O [script de compilação](scripts/offline.mjs) gera o service worker com os nomes dos arquivos da versão atual. O cache exclui autenticação, chamadas de API e imagens de mapas.
+
 ## Decisões de implementação
 
 - **Dinheiro e distância.** [Os cálculos](src/services/math.ts) usam valores monetários em centavos. O percurso diário pode entrar na estimativa de combustível sem alterar o desenho da rota principal.

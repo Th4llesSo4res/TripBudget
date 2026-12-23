@@ -27,7 +27,17 @@ O navegador guarda as viagens deste endereço em localStorage sem criptografia a
 2. No editor SQL desse projeto execute uma vez `supabase/migrations/001_initial.sql` e depois `supabase/seed.sql`. Para gerar o seed novamente use `npm run seed`. O navegador lê o catálogo JSON empacotado.
 3. Copie .env.example para .env.local e preencha VITE_SUPABASE_URL e VITE_SUPABASE_PUBLISHABLE_KEY com a URL e a chave publicável do mesmo projeto. Nunca use service_role ou uma chave secreta. Reinicie o Vite ou faça novo build.
 4. Crie uma viagem e aguarde o indicador de sessão anônima. Em outro perfil de navegador confirme que ela não aparece. Confira as tabelas e teste também perda de conexão e restauração antes do uso real. A sessão anônima depende dos dados desse navegador.
-5. Se a conexão falhar ao abrir, o espaço local separado fica disponível. Exporte antes de reconectar e restaure manualmente quando necessário. Uma falha de envio durante a sessão deixa a cópia marcada como pendente. Após recarregar, confira o backup antes de confirmar a próxima gravação. Não há mesclagem automática.
+5. Abra o app com internet neste aparelho e aguarde o carregamento das viagens. O primeiro acesso e o login precisam de rede.
+
+## Usar o TripBudget sem sinal
+
+1. Abra o site publicado em HTTPS. No Android, procure **Instalar aplicativo** no Chrome. No iPhone, abra o Safari e use **Compartilhar → Adicionar à Tela de Início**.
+2. Abra pelo ícone enquanto estiver conectado. Entre com a mesma conta se solicitado, confira a viagem e procure **Aplicativo disponível offline** em **Mais → Configurações**.
+3. Faça um teste em modo avião. Feche e reabra o aplicativo, confira o roteiro e registre uma despesa de teste. Recarregue e confira o saldo. A demonstração é temporária, então faça o teste em uma viagem criada para isso.
+4. Reconecte com o app aberto. Se o envio ficar pendente, toque em **Tentar sincronizar**. Espere a confirmação no status da conta antes de sair ou trocar de aparelho.
+5. Se outro aparelho já alterou a viagem, o envio para. Exporte o JSON local em **Backup**, confira o arquivo e só então escolha **Usar versão da nuvem**. Reinsira manualmente os itens que faltarem. Não restaure o arquivo inteiro sobre a versão remota sem revisar as diferenças.
+
+O aplicativo guarda arquivos estáticos no cache do navegador e dados do usuário em armazenamento local. Login, mapas online, novas rotas e consulta de capas do Airbnb dependem da internet. A sincronização acontece com o app aberto ou na próxima abertura conectada. Limpar o armazenamento, remover o aplicativo ou usar uma sessão privada pode apagar alterações pendentes. Evite aparelhos compartilhados.
 
 ## Mapa e Rotas
 
