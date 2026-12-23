@@ -14,7 +14,7 @@ const pending = "Local • envio pendente. Mantenha o app aberto ao reconectar."
 const conflict =
   "Conflito • a nuvem tem outra versão. Exporte o backup local antes de continuar.";
 const offline = "Sem conexão • usando a viagem salva neste aparelho.";
-export function useTrips() {
+export function useTrips(exitDemo?: () => void) {
   const [db, set] = useState(empty),
     [demo, show] = useState(false),
     [status, msg] = useState("Carregando…"),
@@ -134,10 +134,16 @@ export function useTrips() {
     }
   }
   useEffect(() => {
+    if (exitDemo) {
+      set(sample());
+      show(true);
+      msg("Demonstração");
+      start(true);
+      return;
+    }
     active.current = true;
     (async () => {
-      let state: Data,
-        anonymous = true;
+      let state: Data;
       if (configured) {
         let c: Cloud | null = null;
         if (navigator.onLine)
@@ -150,7 +156,6 @@ export function useTrips() {
         }
         if (c) {
           remember(c);
-          anonymous = c.anonymous;
           const k = key.current;
           if (localStorage.getItem(k + ".pending")) {
             if (!localStorage.getItem(k)) throw Error();
@@ -174,7 +179,6 @@ export function useTrips() {
             );
             return;
           }
-          anonymous = session.anonymous;
           owner.current = session.id;
           key.current = "tripbudget.v1." + session.id;
           state = local.read(key.current);
@@ -188,10 +192,6 @@ export function useTrips() {
         msg("Neste dispositivo");
       }
       last.current = localStorage.getItem(key.current) || "";
-      if (!state.trips.length && anonymous) {
-        show(true);
-        state = sample();
-      }
       set(state);
       start(true);
       if (cloud.current && localStorage.getItem(key.current + ".pending"))
@@ -228,7 +228,7 @@ export function useTrips() {
   function save(d: Data, real = false) {
     try {
       d = schema.parse(d);
-      if (!demo || real) {
+      if (!exitDemo && (!demo || real)) {
         const k = key.current;
         if (!unchanged()) {
           alert(
@@ -306,7 +306,7 @@ export function useTrips() {
   return {
     useRemote,
     account,
-    personal: () => local.read(key.current),
+    personal: () => (exitDemo ? empty : local.read(key.current)),
     db,
     demo,
     status,
@@ -317,10 +317,12 @@ export function useTrips() {
       set(sample());
       show(true);
     },
-    leave: () => {
-      set(local.read(key.current));
-      show(false);
-    },
+    leave:
+      exitDemo ??
+      (() => {
+        set(local.read(key.current));
+        show(false);
+      }),
   };
 }
 import itinerary from "../data/demo-route.json";

@@ -1,3 +1,4 @@
+import { Entry } from "./components/Entry";
 import { Offline } from "./components/Offline";
 import { Avatar } from "./components/Profile";
 import { Preview } from "./pages/Preview";
@@ -68,7 +69,7 @@ type Box =
   | { type: "trip"; trip?: Trip }
   | { type: "expense" | "plan"; item?: Expense | Plan; link?: Plan }
   | { type: "cat" };
-function App() {
+function App({ exitDemo }: { exitDemo?: () => void }) {
   const {
     account,
     personal,
@@ -81,7 +82,7 @@ function App() {
     leave,
     sync,
     useRemote,
-  } = useTrips();
+  } = useTrips(exitDemo);
   const [exported, setExported] = useState("");
   const [page, go] = useState(0),
     [box, open] = useState<Box | null>(null),
@@ -146,7 +147,7 @@ function App() {
         .map((x) => (x.plan === id ? { ...x, plan: "" } : x)),
     });
   }
-  const add = () => open({ type: "trip" });
+  const add = exitDemo ?? (() => open({ type: "trip" }));
   const icon = (
     <button
       aria-label="Alternar tema"
@@ -194,7 +195,7 @@ function App() {
         if (
           !account.anonymous &&
           !confirm(
-            "Sair da conta neste dispositivo? Entre de novo com o mesmo Google para recuperar suas viagens.",
+            "Sair da conta neste dispositivo? Entre de novo com a mesma conta para recuperar suas viagens.",
           )
         )
           return;
@@ -428,8 +429,11 @@ function App() {
             Trip<span>Budget</span>
           </div>
           {demo ? (
-            <button className="demoChip" onClick={() => navigate(8)}>
-              Demonstração
+            <button
+              className="demoChip"
+              onClick={exitDemo ?? (() => navigate(8))}
+            >
+              {exitDemo ? "Sair da demo" : "Demonstração"}
             </button>
           ) : t && page !== 0 ? (
             <button className="tripLink" onClick={() => navigate(1)}>
@@ -504,7 +508,7 @@ function App() {
             >
               Sair da demo
             </button>
-            <button onClick={add}>Criar viagem</button>
+            {!exitDemo && <button onClick={add}>Criar viagem</button>}
           </div>
         )}
         {status.includes("•") && !status.startsWith("Supabase") && (
@@ -562,7 +566,7 @@ function App() {
             <h2>{status}</h2>
             <p>
               {account && !account.anonymous
-                ? "Use o mesmo Google nos seus dispositivos e recarregue antes de editar. Evite editar em dois aparelhos ao mesmo tempo."
+                ? "Use a mesma conta nos seus dispositivos e recarregue antes de editar. Evite editar em dois aparelhos ao mesmo tempo."
                 : "Faça um backup antes de limpar o navegador ou mudar de aparelho. A sessão anônima depende deste navegador."}
             </p>
             <div className="actions">
@@ -1059,4 +1063,8 @@ function App() {
     </div>
   );
 }
-createRoot(document.getElementById("root")!).render(<App />);
+createRoot(document.getElementById("root")!).render(
+  <Entry
+    renderApp={(exit) => <App key={exit ? "demo" : "app"} exitDemo={exit} />}
+  />,
+);

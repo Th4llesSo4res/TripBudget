@@ -23,10 +23,10 @@ O navegador guarda as viagens deste endereço em localStorage sem criptografia a
 
 ## Supabase opcional para uma instalação nova
 
-1. Crie um projeto vazio exclusivo para esta versão. Habilite autenticação anônima no painel de Authentication. Revise limites e proteção contra abuso antes de expor o serviço.
+1. Crie um projeto vazio exclusivo para esta versão. Em Authentication, habilite Email, cadastro e confirmação de e-mail. Configure a URL do site e inclua a origem publicada com barra final em Redirect URLs. Para enviar confirmações e recuperar senhas fora da equipe, configure [SMTP próprio](https://supabase.com/docs/guides/auth/auth-smtp). Abra os links no mesmo navegador em que fez o pedido. Configure também o [login Google](../LOGIN-GOOGLE.md). Revise limites e proteção contra abuso antes de expor o serviço.
 2. No editor SQL desse projeto execute uma vez `supabase/migrations/001_initial.sql` e depois `supabase/seed.sql`. Para gerar o seed novamente use `npm run seed`. O navegador lê o catálogo JSON empacotado.
 3. Copie .env.example para .env.local e preencha VITE_SUPABASE_URL e VITE_SUPABASE_PUBLISHABLE_KEY com a URL e a chave publicável do mesmo projeto. Nunca use service_role ou uma chave secreta. Reinicie o Vite ou faça novo build.
-4. Crie uma viagem e aguarde o indicador de sessão anônima. Em outro perfil de navegador confirme que ela não aparece. Confira as tabelas e teste também perda de conexão e restauração antes do uso real. A sessão anônima depende dos dados desse navegador.
+4. Entre e crie uma viagem. Entre com outra conta em outro perfil de navegador e confirme que a viagem não aparece. Confira as tabelas e teste também perda de conexão e restauração antes do uso real.
 5. Abra o app com internet neste aparelho e aguarde o carregamento das viagens. O primeiro acesso e o login precisam de rede.
 
 ## Usar o TripBudget sem sinal

@@ -20,12 +20,13 @@ export function cachedSession() {
 async function initClient() {
   const { createClient } = await import("@supabase/supabase-js");
   return createClient(url, key, {
-    auth: { flowType: "pkce", detectSessionInUrl: !!intent() },
+    auth: { flowType: "pkce", detectSessionInUrl: false },
   });
 }
 let client: ReturnType<typeof initClient> | undefined;
+export const authClient = () => (client ??= initClient());
 export async function connect(expectedOwner?: string) {
-  const db = await (client ??= initClient());
+  const db = await authClient();
   const {
     data: { session },
     error,
@@ -39,8 +40,11 @@ export async function connect(expectedOwner?: string) {
   if (expectedOwner && current?.id !== expectedOwner)
     throw Error("Sessão alterada");
   const notice = finishGoogle(current ?? null);
-  const user = current ?? (await db.auth.signInAnonymously()).data.user;
-  if (!user) throw Error();
+  const user = current;
+  if (!user) {
+    if (!expectedOwner && !cachedSession()) location.reload();
+    throw Error("Sessão encerrada");
+  }
   const { data, error: err } = await db
     .from("budgets")
     .select("body,revision")
@@ -67,7 +71,11 @@ export async function connect(expectedOwner?: string) {
     notice,
     email: user.email,
     profile: googleProfile(user),
-    label: anonymous ? "Supabase • sessão anônima" : "Supabase • Google",
+    label: anonymous
+      ? "Supabase • sessão anônima"
+      : user.app_metadata?.provider === "google"
+        ? "Supabase • Google"
+        : "Supabase • E-mail",
     dispose: () => subscription.unsubscribe(),
     async changeAccount(hasTrips: boolean) {
       if (localStorage.getItem(cacheKey + ".pending"))

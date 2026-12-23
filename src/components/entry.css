@@ -1,0 +1,176 @@
+.app.entryPage {
+  display: grid;
+  place-items: center;
+  padding: 32px 5vw;
+  min-height: 100dvh;
+  background:
+    radial-gradient(ellipse at 23% 80%, #10333866, transparent 58%), var(--bg);
+}
+.welcome {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  overflow: hidden;
+  background: var(--panel);
+  width: min(995px, 100%);
+  box-shadow: 0 22px 80px #0003;
+}
+.intro {
+  padding: 46px 40px 280px;
+  background:
+    linear-gradient(#0d2335 0%, #0d2335 56%, transparent 81%),
+    url(/serra.svg) right bottom / auto 43% no-repeat;
+}
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.45rem;
+  letter-spacing: -0.9px;
+}
+.wordmark svg.lucide {
+  color: var(--accent);
+  width: 34px;
+  height: 34px;
+  stroke-width: 2.5;
+}
+.wordmark strong {
+  font-weight: 850;
+}
+.intro h1 {
+  font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+  font-weight: 830;
+  line-height: 1.13;
+  letter-spacing: -0.045em;
+  margin: 50px 0 16px;
+}
+.intro span,
+.access button:not(.primary, .social),
+.access [role="status"] {
+  color: var(--accent);
+}
+.intro p {
+  max-width: 360px;
+  color: #c4d3e4;
+  font-size: 1.06rem;
+  margin: 0;
+}
+.access {
+  padding: 38px clamp(24px, 4vw, 54px);
+  align-self: center;
+  min-width: 0;
+}
+.access h2 {
+  font-size: 1.6rem;
+  letter-spacing: -0.04em;
+  margin: 0 0 20px;
+}
+.access .social {
+  width: 100%;
+  background: #fff;
+  color: #182334;
+  min-height: 46px;
+}
+.access .social:hover {
+  background: #e4eef5;
+}
+.divider,
+.switchAuth {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--dim);
+  font-size: 0.85rem;
+  margin-top: 16px;
+}
+.divider:before,
+.divider:after {
+  content: "";
+  height: 1px;
+  background: #304050;
+  flex: 1;
+}
+.access .password {
+  position: relative;
+}
+.access .password input {
+  padding-right: 48px;
+}
+.access .password button {
+  position: absolute;
+  right: 3px;
+  bottom: 4px;
+  color: var(--dim);
+}
+.access [role="alert"] {
+  color: #ffb6ac;
+}
+.access p {
+  font-size: 0.91rem;
+}
+.access .forgot {
+  margin: -6px 0 -6px auto;
+  font-size: 0.84rem;
+  padding: 7px 0;
+}
+.switchAuth {
+  gap: 3px;
+  flex-wrap: wrap;
+  margin-top: 9px;
+}
+.switchAuth button {
+  padding: 9px 5px;
+}
+.access button.explore {
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  color: var(--dim);
+}
+@media (max-width: 760px) {
+  .app.entryPage {
+    padding: 0;
+    align-items: start;
+    background: var(--panel);
+  }
+  .welcome {
+    display: block;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    width: min(100%, 500px);
+  }
+  .intro {
+    padding: max(22px, env(safe-area-inset-top)) 24px 24px;
+    background:
+      linear-gradient(90deg, #091a2bf7, #091a2bba 65%, #091a2b40),
+      url(/serra.svg) right center/cover;
+  }
+  .wordmark {
+    font-size: 1.24rem;
+  }
+  .wordmark svg.lucide {
+    width: 28px;
+    height: 28px;
+  }
+  .intro h1 {
+    margin: 18px 0 9px;
+    font-size: clamp(1.45rem, 6.8vw, 2rem);
+  }
+  .intro p {
+    font-size: 0.9rem;
+    color: #e0eaf4;
+    max-width: 320px;
+  }
+  .access {
+    padding: 19px 24px max(24px, env(safe-area-inset-bottom));
+  }
+  .access h2 {
+    font-size: 1.28rem;
+    margin-bottom: 13px;
+  }
+}

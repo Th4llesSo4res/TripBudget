@@ -12,7 +12,7 @@ Planejador de viagens de carro que reúne roteiro diário, rotas e orçamento. C
 
 ## Experimente uma viagem
 
-Abra **Ver demonstração** para explorar uma viagem de Brasília a Pirenópolis com dois viajantes e orçamento de R$ 3.000. Os dados da demonstração são temporários.
+Na tela de entrada, escolha **Explorar demonstração** para explorar uma viagem de Brasília a Pirenópolis com dois viajantes e orçamento de R$ 3.000. Os dados da demonstração são temporários.
 
 | Etapa | O que você pode fazer |
 | --- | --- |
@@ -31,7 +31,7 @@ npm ci
 npm run dev
 ```
 
-Abra o endereço indicado pelo Vite. Para usar outro aparelho, configure o [Supabase](docs/guia.md#supabase-opcional-para-uma-instalação-nova) e [vincule a conta do Google](LOGIN-GOOGLE.md) no navegador que contém a viagem. Recarregue antes de alternar aparelhos. Guarde os backups JSON em local privado.
+Abra o endereço indicado pelo Vite. Para usar outro aparelho, configure o [Supabase](docs/guia.md#supabase-opcional-para-uma-instalação-nova) e entre com a mesma conta por e-mail e senha ou pelo [Google](LOGIN-GOOGLE.md). Recarregue antes de alternar aparelhos. Guarde os backups JSON em local privado.
 
 ## Instalação e uso offline
 
