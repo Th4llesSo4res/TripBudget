@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from "react";
 import {
-  MountainSnow,
+  Compass,
   MapPinned,
   Map,
   Fuel,
@@ -31,7 +31,7 @@ export function Tour({
     last = index === steps.length - 1;
   const { id, path } = destination(index, mobile);
   const Icon = [
-    MountainSnow,
+    Compass,
     MapPinned,
     Map,
     Fuel,
@@ -130,7 +130,7 @@ export function Tour({
           <span>
             <Icon />
           </span>
-          <b>{index ? " " + path : "TripBudget"}</b>
+          <b>{index ? " " + path : "Aonde."}</b>
           <small>
             {index + 1} de {steps.length}
           </small>

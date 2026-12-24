@@ -1,20 +1,20 @@
 @import "tailwindcss";
 body {
   margin: 0;
-  background: #090f19;
+  background: #061d29;
   font:
     16px/1.5 "Manrope Variable",
     sans-serif;
 }
 .app {
-  --bg: #090f19;
-  --panel: #111b29;
-  --line: #243140;
-  --text: #f2f6fc;
-  --dim: #a5b4c8;
-  --accent: #41deb1;
-  --tint: #133932;
-  --hover: #202f40;
+  --bg: #061d29;
+  --panel: #0c2c3b;
+  --line: #294956;
+  --text: #fff8ed;
+  --dim: #b4c7cf;
+  --accent: #ffac67;
+  --tint: #453326;
+  --hover: #173b4a;
   background: var(--bg);
   color: var(--text);
   min-height: 100vh;
@@ -22,14 +22,14 @@ body {
   overflow-wrap: anywhere;
 }
 .light {
-  --bg: #eff4f8;
+  --bg: #fff8ef;
   --panel: white;
-  --text: #122438;
-  --line: #dae3eb;
-  --dim: #50617a;
-  --accent: #007c60;
-  --hover: #edf3f6;
-  --tint: #d7f5ee;
+  --text: #002e40;
+  --line: #e7dcd0;
+  --dim: #4c626b;
+  --accent: #ae3e0a;
+  --hover: #f7eee4;
+  --tint: #ffe7d2;
   color-scheme: light;
 }
 svg.lucide {
@@ -71,13 +71,13 @@ button:disabled {
 }
 button.primary,
 .toast {
-  background: #45e0b0;
-  color: #06261d;
+  background: #ff854a;
+  color: #082634;
   padding: 12px 17px;
   font-weight: 800;
 }
 button.primary:hover {
-  background: #72efc9;
+  background: #ffab65;
 }
 aside {
   background: var(--panel);
@@ -102,12 +102,12 @@ aside {
 a {
   color: var(--accent);
 }
-.logo svg.lucide {
-  color: var(--accent);
+.logo img {
+  flex-shrink: 0;
   width: 34px;
   height: 34px;
   margin-right: 9px;
-  stroke-width: 2.5;
+  border-radius: 23%;
 }
 nav button {
   color: var(--dim);
@@ -200,9 +200,9 @@ article {
   overflow: hidden;
   padding: 25px 30px;
   background:
-    linear-gradient(90deg, #0a2235 4%, #0a2336f5 23%, transparent 65%),
+    linear-gradient(90deg, #062c40 4%, #062c40f5 23%, transparent 65%),
     url("/serra.svg") right center/auto 100% no-repeat,
-    #0a2235;
+    #062c40;
   color: white;
   box-shadow: inset 0 0 0 1px #ffffff12;
 }
@@ -216,7 +216,7 @@ article > button {
   text-transform: uppercase;
   letter-spacing: 0.16em;
   font-weight: 800;
-  color: #64efc4;
+  color: #ffc554;
   font-size: 0.76rem;
 }
 .meta {
@@ -226,7 +226,7 @@ article > button {
   font-weight: 600;
 }
 .meta svg.lucide {
-  color: #75f1cf;
+  color: #ffce72;
   width: 17px;
 }
 .meta button {
@@ -651,7 +651,7 @@ form details,
     --panel: white;
     --text: black;
     --dim: #334155;
-    --accent: #007556;
+    --accent: #a63b09;
     color-scheme: light;
     print-color-adjust: exact;
   }
@@ -697,7 +697,7 @@ form details,
 @media (min-width: 921px) {
   article {
     background-image:
-      linear-gradient(90deg, #0a2235 0%, #0a2235 30%, transparent 68%),
+      linear-gradient(90deg, #062c40 0%, #062c40 30%, transparent 68%),
       url("/serra.svg");
   }
 }
@@ -706,17 +706,17 @@ form details,
   grid-template-columns: 1.1fr 1fr;
   overflow: hidden;
   border-radius: 19px;
-  background: #0a2235;
+  background: #062c40;
 }
 .savedHero article {
-  background: #0a2235;
+  background: #062c40;
   box-shadow: none;
 }
 article > .openRoute {
   position: static;
   margin-top: 9px;
-  background: #16433e;
-  color: #88f7d2;
+  background: #503522;
+  color: #ffca78;
   padding: 8px 12px;
 }
 .miniMap,
@@ -767,7 +767,7 @@ article > .openRoute {
   box-shadow: 0 2px 8px #11263e50;
 }
 .goal {
-  background: #087b5a;
+  background: #b9420e;
 }
 .marking .cartography {
   cursor: crosshair;
@@ -792,7 +792,7 @@ article > .openRoute {
 }
 .mapButtons button[aria-pressed="true"],
 .pickNote {
-  background: #41deb1;
+  background: #ffac67;
   color: #112840;
 }
 .gpsStatus {
@@ -1094,8 +1094,8 @@ article > .openRoute {
   nav .quickAdd {
     flex: 0 0 52px;
     border-radius: 17px;
-    background: #50e5bc;
-    color: #06261d;
+    background: #ff854a;
+    color: #082634;
   }
   nav .quickAdd svg.lucide {
     width: 26px;
@@ -1104,8 +1104,9 @@ article > .openRoute {
   .mobile.row .logo {
     font-size: 1.2rem;
   }
-  .mobile.row .logo svg {
+  .mobile.row .logo img {
     width: 29px;
+    height: 29px;
   }
   .demoChip,
   .tripLink {
@@ -1131,7 +1132,7 @@ article > .openRoute {
       #102c3f;
   }
   .tripCover span {
-    color: #83f5d4;
+    color: #ffcb70;
     text-transform: uppercase;
     letter-spacing: 1.6px;
     font-size: 10px;
@@ -1214,3 +1215,6 @@ article > .openRoute {
     flex-shrink: 0;
   }
 }
+
+.logo span, .wordmark strong span { color: #ff591f; }
+.intro h1 span { color: #ffbf47; }

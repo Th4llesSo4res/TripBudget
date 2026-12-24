@@ -29,7 +29,7 @@ import { sum, totals, calculate, distance } from "../services/math";
 import { dt, br, fmt } from "../utils/format";
 const colors = [
   "#50abff",
-  "#34dab0",
+  "#ff7942",
   "#ffb460",
   "#f87588",
   "#ac91ff",
@@ -306,7 +306,7 @@ export function Report({ t }: { t: Trip }) {
         </button>
       </div>
       <section>
-        <h2>TripBudget · {hide ? "Resumo financeiro" : t.name}</h2>
+        <h2>Aonde. · {hide ? "Resumo financeiro" : t.name}</h2>
         <p>
           {!hide &&
             t.from +

@@ -138,7 +138,7 @@ export function TravelMap({
     const pin = L.circleMarker(focus.pos, {
       radius: 9,
       color: "#093356",
-      fillColor: "#48e1af",
+      fillColor: "#ffad32",
       fillOpacity: 1,
     }).addTo(m);
     return () => {

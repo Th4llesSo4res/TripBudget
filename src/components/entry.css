@@ -4,7 +4,7 @@
   padding: 32px 5vw;
   min-height: 100dvh;
   background:
-    radial-gradient(ellipse at 23% 80%, #10333866, transparent 58%), var(--bg);
+    radial-gradient(ellipse at 23% 80%, #a24d1e66, transparent 58%), var(--bg);
 }
 .welcome {
   display: grid;
@@ -19,7 +19,7 @@
 .intro {
   padding: 46px 40px 280px;
   background:
-    linear-gradient(#0d2335 0%, #0d2335 56%, transparent 81%),
+    linear-gradient(#073043 0%, #073043 56%, transparent 81%),
     url(/serra.svg) right bottom / auto 43% no-repeat;
 }
 .wordmark {
@@ -29,11 +29,11 @@
   font-size: 1.45rem;
   letter-spacing: -0.9px;
 }
-.wordmark svg.lucide {
-  color: var(--accent);
+.wordmark img {
+  flex-shrink: 0;
   width: 34px;
   height: 34px;
-  stroke-width: 2.5;
+  border-radius: 23%;
 }
 .wordmark strong {
   font-weight: 850;
@@ -147,13 +147,13 @@
   .intro {
     padding: max(22px, env(safe-area-inset-top)) 24px 24px;
     background:
-      linear-gradient(90deg, #091a2bf7, #091a2bba 65%, #091a2b40),
+      linear-gradient(90deg, #052635f7, #052635ba 65%, #05263540),
       url(/serra.svg) right center/cover;
   }
   .wordmark {
     font-size: 1.24rem;
   }
-  .wordmark svg.lucide {
+  .wordmark img {
     width: 28px;
     height: 28px;
   }

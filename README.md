@@ -1,4 +1,4 @@
-# TripBudget
+# Aonde.
 
 Planejador de viagens de carro que reúne roteiro diário, rotas e orçamento. Compare quanto a viagem deve custar com o que você já pagou, do primeiro abastecimento até a volta para casa.
 
@@ -39,7 +39,7 @@ No primeiro acesso com uma conta, siga as sete etapas para conhecer os menus. **
 
 ## Instalação e uso offline
 
-O TripBudget é uma aplicação web progressiva (PWA). Com a viagem já carregada no aparelho, você pode consultar o roteiro e lançar gastos sem sinal. Ao reconectar com o app aberto, as mudanças pendentes são enviadas ao Supabase. Se houver divergência de revisão, o app interrompe o envio para proteger a versão remota.
+O Aonde é uma aplicação web progressiva (PWA). Com a viagem já carregada no aparelho, você pode consultar o roteiro e lançar gastos sem sinal. Ao reconectar com o app aberto, as mudanças pendentes são enviadas ao Supabase. Se houver divergência de revisão, o app interrompe o envio para proteger a versão remota.
 
 [Como instalar, testar em modo avião e tratar conflitos](docs/guia.md#usar-o-tripbudget-sem-sinal)
 

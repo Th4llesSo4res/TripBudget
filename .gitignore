@@ -20,6 +20,7 @@ supabase/.branches/
 
 # Exportações pessoais
 /tripbudget*.json
+/aonde*.json
 /demo*.json
 *.csv
 /backups/

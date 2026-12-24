@@ -30,7 +30,6 @@ import {
   Moon,
   Plus,
   HardDrive,
-  MountainSnow,
   DatabaseBackup,
   Trash2,
   Pencil,
@@ -335,8 +334,8 @@ function App({ exitDemo }: { exitDemo?: () => void }) {
     <div className={light ? "app light" : "app"}>
       <aside>
         <div className="logo">
-          <MountainSnow />
-          Trip<span>Budget</span>
+          <img src="/favicon.svg" alt="" width="34" height="34" />
+          Aonde<span>.</span>
         </div>
         <nav aria-label="Navegação principal">
           {mobile
@@ -437,8 +436,8 @@ function App({ exitDemo }: { exitDemo?: () => void }) {
       <main>
         <div className="mobile row">
           <div className="logo">
-            <MountainSnow />
-            Trip<span>Budget</span>
+            <img src="/favicon.svg" alt="" width="34" height="34" />
+            Aonde<span>.</span>
           </div>
           {demo ? (
             <button
@@ -566,7 +565,7 @@ function App({ exitDemo }: { exitDemo?: () => void }) {
           <>
             {accountPanel}
             <section>
-              <h2>Como usar o TripBudget</h2>
+              <h2>Como usar o Aonde.</h2>
               <button className="green" onClick={() => tour.move(0)}>
                 <BookOpen />
                 Rever tutorial
@@ -597,7 +596,7 @@ function App({ exitDemo }: { exitDemo?: () => void }) {
                 className="primary"
                 onClick={() => {
                   const snapshot = JSON.stringify(db);
-                  download(demo ? "demo.json" : "tripbudget.json", snapshot);
+                  download(demo ? "demo.json" : "aonde.json", snapshot);
                   if (!demo && status.startsWith("Conflito"))
                     setExported(snapshot);
                 }}

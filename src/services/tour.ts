@@ -1,7 +1,7 @@
 export const steps = [
   {
     target: 0,
-    title: "Boas-vindas ao TripBudget!",
+    title: "Boas-vindas ao Aonde!",
     text: "Em sete passos, descubra como planejar uma viagem e acompanhar o que ainda pode gastar. O tutorial não altera suas viagens.",
   },
   {

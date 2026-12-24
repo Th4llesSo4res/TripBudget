@@ -18,7 +18,7 @@ dialog.guide::backdrop {
 .guideRing {
   position: absolute;
   border-radius: 14px;
-  border: 2px solid #45e0b0;
+  border: 2px solid #ff854a;
   box-shadow: 0 0 0 200vmax #020912bb;
 }
 .guideRing[hidden] + .guideCard {

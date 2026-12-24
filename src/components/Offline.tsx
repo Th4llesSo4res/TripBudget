@@ -58,7 +58,7 @@ export function Offline() {
               await p?.prompt();
             }}
           >
-            Instalar TripBudget
+            Instalar Aonde.
           </button>
         ) : (
           <p>

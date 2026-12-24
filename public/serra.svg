@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 240" preserveAspectRatio="xMaxYMid slice">
 <defs>
-<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#357f9a"/><stop offset=".57" stop-color="#ffc584"/><stop offset="1" stop-color="#f68c6b"/></linearGradient>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#946281"/><stop offset=".57" stop-color="#ffac50"/><stop offset="1" stop-color="#ff632a"/></linearGradient>
 <linearGradient id="s" x2="0" y2="1"><stop stop-color="#fff6b0"/><stop offset="1" stop-color="#ffb450"/></linearGradient>
 <path id="pine" d="M0 0l-5 16 3-1-7 14 5-2-9 15h10v6h6v-6h10L4 27l5 2-7-14 3 1Z"/>
 <g id="forest"><use href="#pine" y="8"/><use href="#pine" x="15" y="21"/><use href="#pine" x="28"/><use href="#pine" x="41" y="14"/></g>

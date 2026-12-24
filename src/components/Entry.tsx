@@ -1,5 +1,5 @@
 import { useState, useEffect, type ReactNode } from "react";
-import { MountainSnow, Eye, EyeOff, ArrowRight } from "lucide-react";
+import { Eye, EyeOff, ArrowRight } from "lucide-react";
 import {
   authClient,
   configured,
@@ -111,7 +111,7 @@ export function Entry({
   if (screen === "wait")
     return (
       <div role="status" className="app entryPage">
-        Abrindo TripBudget…
+        Abrindo Aonde…
       </div>
     );
   if (screen === "app") return renderApp();
@@ -185,9 +185,9 @@ export function Entry({
       <div className="welcome">
         <div className="intro">
           <div className="wordmark">
-            <MountainSnow />
+            <img src="/favicon.svg" alt="" width="34" height="34" />
             <strong>
-              Trip<span>Budget</span>
+              Aonde<span>.</span>
             </strong>
           </div>
           <h1>

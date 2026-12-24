@@ -93,8 +93,8 @@
   border-radius: 13px;
   display: grid;
   place-items: center;
-  background: linear-gradient(145deg, #215858, #122f39);
-  color: #78f0c8;
+  background: linear-gradient(145deg, #994723, #502d25);
+  color: #ffd085;
 }
 .visitImage.Hospedagem {
   background: linear-gradient(145deg, #473963, #272343);

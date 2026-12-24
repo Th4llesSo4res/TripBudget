@@ -1,4 +1,4 @@
-# Guia do TripBudget
+# Guia do Aonde
 
 ## Como usar
 
@@ -29,7 +29,7 @@ O navegador guarda as viagens deste endereço em localStorage sem criptografia a
 4. Entre e crie uma viagem. Entre com outra conta em outro perfil de navegador e confirme que a viagem não aparece. Confira as tabelas e teste também perda de conexão e restauração antes do uso real.
 5. Abra o app com internet neste aparelho e aguarde o carregamento das viagens. O primeiro acesso e o login precisam de rede.
 
-## Usar o TripBudget sem sinal
+## Usar o Aonde sem sinal
 
 1. Abra o site publicado em HTTPS. No Android, procure **Instalar aplicativo** no Chrome. No iPhone, abra o Safari e use **Compartilhar → Adicionar à Tela de Início**.
 2. Abra pelo ícone enquanto estiver conectado. Entre com a mesma conta se solicitado, confira a viagem e procure **Aplicativo disponível offline** em **Mais → Configurações**.
