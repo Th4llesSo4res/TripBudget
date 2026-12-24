@@ -201,7 +201,7 @@ article {
   padding: 25px 30px;
   background:
     linear-gradient(90deg, #062c40 4%, #062c40f5 23%, transparent 65%),
-    url("/serra.svg") right center/auto 100% no-repeat,
+    var(--cover, url("/serra.svg")) right center/auto 100% no-repeat,
     #062c40;
   color: white;
   box-shadow: inset 0 0 0 1px #ffffff12;
@@ -565,7 +565,7 @@ form details,
     background:
       linear-gradient(90deg, #092034eb, transparent 98%),
       linear-gradient(0deg, #071b2bef, transparent 65%),
-      url("/serra.svg") 77% center/auto 100%;
+      var(--cover, url("/serra.svg")) 77% center/auto 100%;
   }
   article h1 {
     font-size: 1.65rem;
@@ -698,7 +698,7 @@ form details,
   article {
     background-image:
       linear-gradient(90deg, #062c40 0%, #062c40 30%, transparent 68%),
-      url("/serra.svg");
+      var(--cover, url("/serra.svg"));
   }
 }
 .savedHero {
@@ -1128,7 +1128,7 @@ article > .openRoute {
     color: white;
     background:
       linear-gradient(90deg, #102c3f 0%, #102c3fe6 34%, transparent 83%),
-      url("/serra.svg") right center/auto 100% no-repeat,
+      var(--cover, url("/serra.svg")) right center/auto 100% no-repeat,
       #102c3f;
   }
   .tripCover span {
@@ -1216,5 +1216,202 @@ article > .openRoute {
   }
 }
 
-.logo span, .wordmark strong span { color: #ff591f; }
-.intro h1 span { color: #ffbf47; }
+.logo span,
+.wordmark strong span {
+  color: #ff591f;
+}
+.intro h1 span {
+  color: #ffbf47;
+}
+
+[data-cover="goiania"] {
+  --cover: url("/goiania.webp");
+}
+[data-cover="pirenopolis"] {
+  --cover: url("/pirenopolis.webp");
+}
+[data-cover="litoral"] {
+  --cover: url("/litoral.webp");
+}
+.savedHero article,
+.normalHero article,
+button.tripCover {
+  background:
+    linear-gradient(90deg, #062c40 3%, #062c40dc 31%, #062c4010 88%),
+    var(--cover, url("/serra.svg")) 83% center / cover no-repeat;
+  text-shadow: 0 1px 5px #031f2c;
+}
+.savedHero article,
+.normalHero article {
+  background-image:
+    linear-gradient(90deg, #062c40 5%, #062c40e0 37%, #062c4026 95%),
+    var(--cover, url("/serra.svg"));
+}
+.eyebrow,
+button.tripCover span {
+  display: block;
+  max-width: 80%;
+}
+.logo,
+.mobile.row .logo,
+.wordmark {
+  font-size: 1.6rem;
+  flex-shrink: 0;
+}
+.logo img,
+.mobile.row .logo img,
+.wordmark img {
+  width: 40px;
+  height: 40px;
+}
+.tripLink {
+  min-width: 0;
+}
+.travelGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 16px;
+}
+.travelCard {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0 18px 12px;
+}
+.travelArt {
+  margin: 0 -18px 12px;
+  height: clamp(94px, 12vw, 150px);
+  background: var(--cover, url("/serra.svg")) 78% center/cover;
+}
+.travelCard .row {
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+.travelCard h2 {
+  flex: 1;
+  min-width: 0;
+}
+.travelCard .row button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px;
+}
+.travelCard p {
+  margin: 3px 0 8px;
+  font-size: 0.91rem;
+}
+.travelCard > button {
+  margin-top: auto;
+  align-self: flex-start;
+  padding-left: 0;
+}
+.emptyExpenses {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 16px 0 4px;
+  color: var(--dim);
+  font-size: 0.9rem;
+}
+.emptyExpenses > svg.lucide {
+  width: 34px;
+  height: 34px;
+  padding: 6px;
+  border-radius: 10px;
+  background: var(--tint);
+  color: var(--accent);
+}
+dialog {
+  --pad: 22px;
+  padding: 0 var(--pad) var(--pad);
+  border-radius: 22px;
+  overscroll-behavior: contain;
+  scroll-padding-top: 78px;
+  box-shadow: 0 20px 64px #00152145;
+}
+dialog > .row:first-child {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--panel);
+  padding: 12px var(--pad);
+  margin: 0 calc(-1 * var(--pad)) 14px;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: nowrap;
+}
+dialog h2 {
+  font-size: 1.2rem;
+}
+dialog button[aria-label="Fechar"] {
+  background: var(--bg);
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+}
+dialog label {
+  margin: 14px 0;
+  color: var(--text);
+}
+dialog input:not([type="checkbox"], [type="radio"]),
+dialog select {
+  min-height: 47px;
+  font-size: 16px;
+  border-radius: 12px;
+  padding: 10px;
+}
+dialog .grid2 {
+  gap: 7px 12px;
+}
+dialog form button.primary {
+  min-height: 49px;
+  font-size: 1rem;
+  border-radius: 14px;
+}
+dialog details > summary {
+  color: var(--accent);
+  font-weight: 700;
+  padding-block: 5px;
+}
+@media (max-width: 920px) {
+  .mobile.row {
+    flex-wrap: nowrap;
+  }
+  .mobile.row .logo,
+  .wordmark {
+    font-size: 1.4rem;
+  }
+  .mobile.row .logo img,
+  .wordmark img {
+    width: 35px;
+    height: 35px;
+  }
+  .mobile.row .logo img {
+    margin-right: 6px;
+  }
+  .tripCover {
+    min-height: 123px;
+  }
+}
+@media (max-width: 600px) {
+  dialog {
+    --pad: 18px;
+    width: 100%;
+    max-width: 100%;
+    margin: auto auto 0;
+    max-height: 92dvh;
+    border-radius: 23px 23px 0 0;
+    padding-bottom: calc(var(--pad) + env(safe-area-inset-bottom));
+  }
+  dialog input[type="date"] {
+    appearance: none;
+    min-width: 0;
+    width: 100%;
+  }
+  dialog .grid2 > * {
+    min-width: 0;
+  }
+  .travelGrid {
+    gap: 13px;
+  }
+}

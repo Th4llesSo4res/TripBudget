@@ -10,6 +10,9 @@ const files = [
   "/tripbudget-512.png",
   "/apple-touch-icon.png",
   "/serra.svg",
+  "/goiania.webp",
+  "/pirenopolis.webp",
+  "/litoral.webp",
   ...readdirSync("dist/assets")
     .filter((n) => /\.(js|css|woff2|png|svg)$/.test(n))
     .map((n) => "/assets/" + n),

@@ -1,3 +1,4 @@
+import { coverFor } from "./services/cover";
 import { Tour } from "./components/Tour";
 import { useTour } from "./hooks/useTour";
 import { destination } from "./services/tour";
@@ -321,12 +322,16 @@ function App({ exitDemo }: { exitDemo?: () => void }) {
               edit={() => open({ type: "expense", item: e })}
             />
           ))
+      ) : !t.expenses.length ? (
+        <div className="emptyExpenses">
+          <ReceiptText />
+          <b>Nenhum gasto registrado</b>
+          <button className="green" onClick={() => open({ type: "expense" })}>
+            <Plus /> Registrar primeiro gasto
+          </button>
+        </div>
       ) : (
-        <p>
-          {page === 4 && !t.expenses.length
-            ? "Registre cada gasto manualmente em + Nova despesa. O app não acessa seu cartão."
-            : "Nenhuma despesa encontrada."}
-        </p>
+        <p>Nenhum gasto encontrado com esses filtros.</p>
       )}
     </section>
   );
@@ -733,47 +738,59 @@ function App({ exitDemo }: { exitDemo?: () => void }) {
                 {expenses}
               </>
             )}
-            {page === 1 &&
-              db.trips.map((v) => (
-                <section key={v.id}>
-                  <div className="row">
-                    <h2>{v.name}</h2>
-                    <button
-                      aria-label="Editar viagem"
-                      onClick={() => open({ type: "trip", trip: v })}
-                    >
-                      <Pencil />
+            {page === 1 && (
+              <div className="travelGrid">
+                {db.trips.map((v) => (
+                  <section className="travelCard" key={v.id}>
+                    <div
+                      className="travelArt"
+                      data-cover={coverFor(v.to)}
+                      aria-hidden="true"
+                    />
+                    <div className="row">
+                      <h2>{v.name}</h2>
+                      <button
+                        aria-label="Editar viagem"
+                        onClick={() => open({ type: "trip", trip: v })}
+                      >
+                        <Pencil />
+                      </button>
+                      <button
+                        aria-label="Excluir viagem"
+                        onClick={() => {
+                          if (
+                            confirm(
+                              "Excluir a viagem e todos os seus registros?",
+                            )
+                          ) {
+                            const trips = db.trips.filter((x) => x !== v);
+                            save({
+                              ...db,
+                              trips,
+                              active: v === t ? trips[0]?.id || "" : t.id,
+                            });
+                          }
+                        }}
+                      >
+                        <Trash2 />
+                      </button>
+                    </div>
+                    <p>
+                      {v.from} → {v.to} · {dt(v.start)} – {dt(v.end)} ·{" "}
+                      {br(v.budget)}
+                    </p>
+                    {(v.fuel.car || v.note) && (
+                      <p>
+                        {v.fuel.car} {v.note}
+                      </p>
+                    )}
+                    <button className="green" onClick={() => choose(v.id)}>
+                      {v === t ? "Ativa · Ver resumo" : "Ativar viagem"}
                     </button>
-                    <button
-                      aria-label="Excluir viagem"
-                      onClick={() => {
-                        if (
-                          confirm("Excluir a viagem e todos os seus registros?")
-                        ) {
-                          const trips = db.trips.filter((x) => x !== v);
-                          save({
-                            ...db,
-                            trips,
-                            active: v === t ? trips[0]?.id || "" : t.id,
-                          });
-                        }
-                      }}
-                    >
-                      <Trash2 />
-                    </button>
-                  </div>
-                  <p>
-                    {v.from} → {v.to} · {dt(v.start)} – {dt(v.end)} ·{" "}
-                    {br(v.budget)}
-                  </p>
-                  <p>
-                    {v.fuel.car} {v.note}
-                  </p>
-                  <button className="green" onClick={() => choose(v.id)}>
-                    {v === t ? "Ativa · Ver resumo" : "Ativar viagem"}
-                  </button>
-                </section>
-              ))}
+                  </section>
+                ))}
+              </div>
+            )}
             {page === 2 && (
               <>
                 <button

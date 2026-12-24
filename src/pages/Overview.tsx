@@ -1,3 +1,4 @@
+import { coverFor } from "../services/cover";
 import { fuelKm } from "../services/math";
 
 import { TravelMap } from "../components/TravelMap";
@@ -246,7 +247,7 @@ export function Hero({
   const r = calculate(t);
   return (
     <div className={t.route ? "savedHero" : "normalHero"}>
-      <article>
+      <article data-cover={coverFor(t.to)}>
         <button aria-label="Editar viagem" onClick={edit}>
           <Pencil />
         </button>
@@ -379,6 +380,7 @@ export function MobileOverview({
     <>
       <button
         className="tripCover"
+        data-cover={coverFor(t.to)}
         onClick={trips}
         aria-label={"Minhas viagens · " + t.name}
       >

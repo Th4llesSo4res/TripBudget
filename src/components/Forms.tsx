@@ -24,9 +24,9 @@ export function Modal({
     ref.current?.showModal();
   }, []);
   return (
-    <dialog ref={ref} onCancel={close}>
+    <dialog aria-labelledby="formTitle" ref={ref} onCancel={close}>
       <div className="row">
-        <h2>{title}</h2>
+        <h2 id="formTitle">{title}</h2>
         <button onClick={close} aria-label="Fechar">
           <X />
         </button>
